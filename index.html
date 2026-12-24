@@ -182,6 +182,36 @@
   $("go").addEventListener("click", unlock);
   $("pw").addEventListener("keydown", e => { if (e.key === "Enter") unlock(); });
   if (!PASSWORD_CODE) { $("go").textContent = "Create password code"; $("msg").textContent = "Setup: type a new password of 12 or more characters."; }
+
+    const KN = {
+    "PM Shri Karnataka Public School Betsur": "ಪಿ.ಎಂ. ಶ್ರೀ ಕರ್ನಾಟಕ ಪಬ್ಲಿಕ್ ಸ್ಕೂಲ್, ಬೆಟಸೂರ",
+    "My key cabinet": "ನನ್ನ ಕೀಲಿ ಪೆಟ್ಟಿಗೆ",
+    "Staff access only.": "ಸಿಬ್ಬಂದಿಗೆ ಮಾತ್ರ ಪ್ರವೇಶ.",
+    "Pick a key to open a site.": "ಸೈಟ್ ತೆರೆಯಲು ಕೀಲಿ ಆಯ್ಕೆಮಾಡಿ.",
+    "Transfer Certificate": "ವರ್ಗಾವಣೆ ಪ್ರಮಾಣ ಪತ್ರ",
+    "Transfer Certificate Autofill": "ವರ್ಗಾವಣೆ ಪ್ರಮಾಣ ಪತ್ರ ಸ್ವಯಂ ಭರ್ತಿ",
+    "Study Certificate": "ವ್ಯಾಸಂಗ ಪ್ರಮಾಣ ಪತ್ರ",
+    "Study Certificate Autofill": "ವ್ಯಾಸಂಗ ಪ್ರಮಾಣ ಪತ್ರ ಸ್ವಯಂ ಭರ್ತಿ",
+    "Create and print transfer certificates": "ವರ್ಗಾವಣೆ ಪ್ರಮಾಣ ಪತ್ರ ತಯಾರಿಸಿ ಮತ್ತು ಮುದ್ರಿಸಿ",
+    "Fill transfer certificate details automatically": "ವರ್ಗಾವಣೆ ವಿವರಗಳನ್ನು ಸ್ವಯಂ ಭರ್ತಿ ಮಾಡಿ",
+    "Create and print study certificates": "ವ್ಯಾಸಂಗ ಪ್ರಮಾಣ ಪತ್ರ ತಯಾರಿಸಿ ಮತ್ತು ಮುದ್ರಿಸಿ",
+    "Fill study certificate details automatically": "ವ್ಯಾಸಂಗ ವಿವರಗಳನ್ನು ಸ್ವಯಂ ಭರ್ತಿ ಮಾಡಿ"
+  };
+  const words = [...document.querySelectorAll(".school, h1, main p, #links strong, #links span")]
+    .map(el => ({ el, en: el.textContent.trim() }))
+    .filter(w => KN[w.en]);
+  let kannada = false;
+  setInterval(() => {
+    words.forEach(w => { w.el.style.transition = "opacity .5s"; w.el.style.opacity = 0; });
+    setTimeout(() => {
+      kannada = !kannada;
+      words.forEach(w => {
+        w.el.textContent = kannada ? KN[w.en] : w.en;
+        w.el.lang = kannada ? "kn" : "en";
+        w.el.style.opacity = 1;
+      });
+    }, 500);
+  }, 4000);
 </script>
 </body>
 </html>
