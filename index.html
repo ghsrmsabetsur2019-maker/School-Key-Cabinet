@@ -85,6 +85,16 @@
     a strong:lang(kn) { font-size:1.2rem; }
     a span:lang(kn) { font-size:1rem; }
   }
+
+    @media (max-width:700px) {
+    body { padding:18px 14px; place-items:start center; }
+    nav { grid-template-columns:1fr; gap:12px; padding-top:14px; }
+    a { display:grid; grid-template-columns:44px 1fr; column-gap:14px; align-content:center; align-items:center; text-align:left; margin:0; min-height:104px; padding:14px 16px; border-radius:16px; animation:none; }
+    a::before, a::after { display:none; }
+    a svg { grid-row:1 / span 2; width:44px; height:44px; margin:0; }
+    a strong { margin:0 0 4px; }
+    a:hover, a:focus-visible { translate:none; scale:1; }
+  }
 </style>
 </head>
 <body>
