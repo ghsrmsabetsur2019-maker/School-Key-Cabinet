@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>My key cabinet</title>
+  <link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="theme-color" content="#0d1f2b">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='-70 -70 140 140'><path d='M0 0C-62-4-66-66 0-66Z' fill='%23f2c14e'/><path d='M0 0C4-62 66-66 66 0Z' fill='%23f08a6c'/><path d='M0 0C62 4 66 66 0 66Z' fill='%239fd3c7'/><path d='M0 0C-4 62-66 66-66 0Z' fill='%23cdb4ee'/><circle r='22' fill='%230d1f2b' stroke='%23d9b45b' stroke-width='9'/></svg>">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Tamma+2:wght@700;800&display=swap">
 <style>
@@ -246,6 +249,19 @@
     void box.offsetWidth;
     if (document.getElementById("msg").textContent.startsWith("Wrong")) box.classList.add("shake");
   }).observe(document.getElementById("msg"), { childList: true });
+
+    const clock = document.createElement("div");
+  clock.style.cssText = "font-weight:800; margin:0 0 16px; color:#ffd98a; line-height:1.6";
+  document.getElementById("gate").before(clock);
+  function tick() {
+    const now = new Date();
+    const day = { weekday: "long", day: "numeric", month: "long", year: "numeric" };
+    clock.innerText = now.toLocaleDateString("kn-IN", day) + "\n" +
+      now.toLocaleDateString("en-IN", day) + " · " +
+      now.toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" });
+  }
+  tick();
+  setInterval(tick, 1000);
 </script>
 </body>
 </html>
