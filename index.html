@@ -107,25 +107,7 @@
   @keyframes float { 50% { translate:0 -10px; filter:drop-shadow(0 0 22px #ffd98a); } }
   @keyframes shake { 25% { translate:-10px 0; } 75% { translate:10px 0; } }
 
-    @media (prefers-reduced-motion:no-preference) {
-    #links a {
-      background-image:linear-gradient(110deg, transparent 40%, rgba(255,255,255,.6) 50%, transparent 60%);
-      background-size:250% 100%;
-      animation:drop .8s backwards, sway 5s ease-in-out 1s infinite, glint 6s linear infinite;
-    }
-    #links a:nth-child(2) { animation-delay:.15s, 1.6s, .4s; }
-    #links a:nth-child(3) { animation-delay:.3s, 2.2s, .8s; }
-    #links a:nth-child(4) { animation-delay:.45s, 2.8s, 1.2s; }
-    main::before {
-      content:""; position:fixed; inset:-30%; z-index:-1; pointer-events:none;
-      background:
-        radial-gradient(ellipse at 25% 40%, rgba(60,220,170,.28), transparent 40%),
-        radial-gradient(ellipse at 75% 55%, rgba(160,110,255,.28), transparent 40%);
-      animation:aurora 14s ease-in-out infinite alternate;
-    }
-  }
-  @keyframes glint { 0%,60% { background-position:100% 0; } 100% { background-position:-50% 0; } }
-  @keyframes aurora { to { transform:translate(12%,-8%) rotate(12deg); } }
+    
 </style>
 </head>
 <body>
