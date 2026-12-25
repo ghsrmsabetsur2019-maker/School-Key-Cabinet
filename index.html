@@ -94,6 +94,15 @@
     nav::after { content:""; position:absolute; left:0; right:0; top:calc(50% + 7px); height:10px; border-radius:5px; background:var(--brass); }
   }
     body:has(#gate:not([hidden])) { place-items:center; min-height:100dvh; }
+
+    img[src="pmshri_logo_circle.png"] { border-radius:50%; }
+  #hello { font-weight:800; color:#9fd3c7; font-size:1.2rem; }
+  @media (prefers-reduced-motion:no-preference) {
+    img[src="pmshri_logo_circle.png"] { animation:float 4s ease-in-out infinite; }
+    #pw.shake { animation:shake .4s; border-color:#f08a6c; }
+  }
+  @keyframes float { 50% { translate:0 -10px; filter:drop-shadow(0 0 22px #ffd98a); } }
+  @keyframes shake { 25% { translate:-10px 0; } 75% { translate:10px 0; } }
 </style>
 </head>
 <body>
@@ -222,6 +231,21 @@
       });
     }, 500);
   }, 4000);
+
+    const hour = new Date().getHours();
+  const hello = document.createElement("div");
+  hello.id = "hello";
+  hello.textContent = hour < 12 ? "ಶುಭೋದಯ · Good morning"
+    : hour < 16 ? "ಶುಭ ಮಧ್ಯಾಹ್ನ · Good afternoon"
+    : "ಶುಭ ಸಂಜೆ · Good evening";
+  document.getElementById("gate").prepend(hello);
+
+  new MutationObserver(() => {
+    const box = document.getElementById("pw");
+    box.classList.remove("shake");
+    void box.offsetWidth;
+    if (document.getElementById("msg").textContent.startsWith("Wrong")) box.classList.add("shake");
+  }).observe(document.getElementById("msg"), { childList: true });
 </script>
 </body>
 </html>
